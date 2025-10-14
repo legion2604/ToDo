@@ -6,7 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func RegisterUserRoutes(c *gin.Engine, userController *controller.UserController) {
+func RegisterUserRoutes(c *gin.Engine, userController controller.UserController) {
 
 	user := c.Group("/user")
 	{

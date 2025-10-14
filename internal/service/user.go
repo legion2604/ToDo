@@ -6,15 +6,20 @@ import (
 	"ToDo/pkg/utils"
 )
 
-type UserService struct {
+type UserService interface {
+	AddUser(email, username, password string) (string, string, int, error)
+	Login(email, password string) (string, string, int, error)
+	GetUser(id int) (models.User, error)
+}
+type userService struct {
 	repo repository.UserRepository
 }
 
-func NewUserService(repo repository.UserRepository) *UserService {
-	return &UserService{repo: repo}
+func NewUserService(repo repository.UserRepository) UserService {
+	return &userService{repo: repo}
 }
 
-func (s *UserService) AddUser(email, username, password string) (string, string, int, error) {
+func (s *userService) AddUser(email, username, password string) (string, string, int, error) {
 	id, err := s.repo.AddUser(email, username, password)
 	if err != nil {
 		return "", "", 0, err
@@ -29,7 +34,7 @@ func (s *UserService) AddUser(email, username, password string) (string, string,
 	return accessToken, refreshToken, id, nil
 }
 
-func (s *UserService) Login(email, password string) (string, string, int, error) {
+func (s *userService) Login(email, password string) (string, string, int, error) {
 	id, err := s.repo.Login(email, password)
 	if err != nil {
 		return "", "", 0, err
@@ -45,7 +50,7 @@ func (s *UserService) Login(email, password string) (string, string, int, error)
 	return accessToken, refreshToken, id, nil
 }
 
-func (s *UserService) GetUser(id int) (models.User, error) {
+func (s *userService) GetUser(id int) (models.User, error) {
 	user, err := s.repo.GetUser(id)
 	if err != nil {
 		return models.User{}, err

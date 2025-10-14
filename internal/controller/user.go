@@ -9,15 +9,21 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-type UserController struct {
-	service *service.UserService
+type UserController interface {
+	Registration(c *gin.Context)
+	Login(c *gin.Context)
+	Logout(c *gin.Context)
+	GetUser(c *gin.Context)
+}
+type userController struct {
+	service service.UserService
 }
 
-func NewUserController(service *service.UserService) *UserController {
-	return &UserController{service: service}
+func NewUserController(service service.UserService) UserController {
+	return &userController{service: service}
 }
 
-func (h *UserController) Registration(c *gin.Context) {
+func (h *userController) Registration(c *gin.Context) {
 	var req models.RegistrationUser
 
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -38,7 +44,7 @@ func (h *UserController) Registration(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"id": id})
 }
 
-func (h *UserController) Login(c *gin.Context) {
+func (h *userController) Login(c *gin.Context) {
 	var req models.LoginUser
 	if err := c.ShouldBindJSON(&req); err != nil {
 
@@ -59,13 +65,13 @@ func (h *UserController) Login(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"id": id})
 }
 
-func (h *UserController) Logout(c *gin.Context) {
+func (h *userController) Logout(c *gin.Context) {
 	c.SetCookie("access_token", "", -1, "/", "", false, true)
 	c.SetCookie("refresh_token", "", -1, "/", "", false, true)
 	c.JSON(http.StatusOK, gin.H{"message": "успешный выход"})
 }
 
-func (h *UserController) GetUser(c *gin.Context) {
+func (h *userController) GetUser(c *gin.Context) {
 	id := c.GetInt("userId")
 	user, err := h.service.GetUser(id)
 	if err != nil {
