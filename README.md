@@ -26,3 +26,21 @@
 - **Аутентификация:** JWT (JSON Web Token)  
 - **Инструменты:** Go Modules, Postman или curl для тестирования  
 
+## 🔹 Настройки окружения (.env)
+
+Для работы проекта необходимо создать файл **`.env`** в корне проекта со следующими переменными:
+
+```env
+# JWT ключи
+JWT_SECRET_ACCESS=feldcmjqeureoiwekrkpmksv
+JWT_SECRET_REFRESH=gmfekmelworoeuiywiomvnc
+
+# Настройки базы данных
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=1111
+DB_NAME=tododb
+
+# Порт для сервера
+PORT=8080
