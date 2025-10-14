@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"os"
+	"ToDo/pkg/config"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -12,7 +12,7 @@ func GenereteTokenAccess(userId int) (string, error) {
 		"userId": userId,
 		"exp":    time.Now().Add(time.Hour * 12).Unix(),
 	})
-	return token.SignedString([]byte(os.Getenv("JWT_SECRET_ACCESS")))
+	return token.SignedString([]byte(config.GetEnv("JWT_SECRET_ACCESS")))
 }
 
 func GenereteTokenRefresh(userId int) (string, error) {
@@ -20,5 +20,5 @@ func GenereteTokenRefresh(userId int) (string, error) {
 		"userId": userId,
 		"exp":    time.Now().Add(time.Hour * 360).Unix(), // 15 days
 	})
-	return token.SignedString([]byte(os.Getenv("JWT_SECRET_REFRESH")))
+	return token.SignedString([]byte(config.GetEnv("JWT_SECRET_REFRESH")))
 }

@@ -40,3 +40,12 @@ func JWTAuthMiddleware() gin.HandlerFunc {
 		c.Next()
 	}
 }
+
+func CheckToken(c *gin.Context) {
+	_, err := c.Cookie("access_token")
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "No access token"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"message": "Token is valid"})
+}
